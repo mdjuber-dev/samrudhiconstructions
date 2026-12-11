@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796225887067,
+      "tag": "0000_quotation_enquiries_and_admin_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796635574937,
+      "tag": "0001_protect_and_deduplicate_quotation_enquiries",
+      "breakpoints": true
+    }
+  ]
+}
