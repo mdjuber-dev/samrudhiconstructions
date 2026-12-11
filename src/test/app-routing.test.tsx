@@ -26,4 +26,15 @@ describe("App routing", () => {
       "/services/layout-development",
     );
   });
+
+  it("matches genuine location landing pages to canonical routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/construction-company-hubli").at(-1)?.routeId).toBe(
+      "/construction-company-hubli",
+    );
+    expect(router.matchRoutes("/house-construction-dharwad").at(-1)?.routeId).toBe(
+      "/house-construction-dharwad",
+    );
+  });
 });

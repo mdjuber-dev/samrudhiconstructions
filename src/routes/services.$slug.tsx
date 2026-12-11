@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { ServiceDetailPage } from "@/components/samrudhi/service-detail-page";
-import { SERVICE_CATALOG } from "@/lib/samrudhi-content";
+import { SERVICE_CATALOG, SERVICE_DETAIL_CONTENT } from "@/lib/samrudhi-content";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -16,6 +16,9 @@ export const Route = createFileRoute("/services/$slug")({
       loaderData?.description ?? "Explore Samrudhi Constructions services across Karnataka.";
 
     const path = `/services/${loaderData?.slug ?? ""}`;
+    const detail = loaderData?.slug
+      ? SERVICE_DETAIL_CONTENT[loaderData.slug as keyof typeof SERVICE_DETAIL_CONTENT]
+      : undefined;
     return {
       ...pageMetadata({ title, description, path }),
       scripts: [
@@ -39,6 +42,25 @@ export const Route = createFileRoute("/services/$slug")({
             }),
           ),
         },
+        ...(detail
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: detail.faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: faq.answer,
+                    },
+                  })),
+                }),
+              },
+            ]
+          : []),
       ],
     };
   },

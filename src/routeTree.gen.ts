@@ -10,6 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConstructionCompanyDharwadRouteImport } from './routes/construction-company-dharwad'
+import { Route as ConstructionCompanyHubliRouteImport } from './routes/construction-company-hubli'
+import { Route as ConstructionServicesKarnatakaRouteImport } from './routes/construction-services-karnataka'
+import { Route as HouseConstructionDharwadRouteImport } from './routes/house-construction-dharwad'
+import { Route as HouseConstructionHubliRouteImport } from './routes/house-construction-hubli'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -18,6 +23,35 @@ import { Route as ServicesLayoutDevelopmentRouteImport } from './routes/services
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstructionCompanyDharwadRoute =
+  ConstructionCompanyDharwadRouteImport.update({
+    id: '/construction-company-dharwad',
+    path: '/construction-company-dharwad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ConstructionCompanyHubliRoute =
+  ConstructionCompanyHubliRouteImport.update({
+    id: '/construction-company-hubli',
+    path: '/construction-company-hubli',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ConstructionServicesKarnatakaRoute =
+  ConstructionServicesKarnatakaRouteImport.update({
+    id: '/construction-services-karnataka',
+    path: '/construction-services-karnataka',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HouseConstructionDharwadRoute =
+  HouseConstructionDharwadRouteImport.update({
+    id: '/house-construction-dharwad',
+    path: '/house-construction-dharwad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HouseConstructionHubliRoute = HouseConstructionHubliRouteImport.update({
+  id: '/house-construction-hubli',
+  path: '/house-construction-hubli',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -44,6 +78,11 @@ const ServicesLayoutDevelopmentRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/construction-company-dharwad': typeof ConstructionCompanyDharwadRoute
+  '/construction-company-hubli': typeof ConstructionCompanyHubliRoute
+  '/construction-services-karnataka': typeof ConstructionServicesKarnatakaRoute
+  '/house-construction-dharwad': typeof HouseConstructionDharwadRoute
+  '/house-construction-hubli': typeof HouseConstructionHubliRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
   '/services/layout-development': typeof ServicesLayoutDevelopmentRoute
@@ -51,6 +90,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/construction-company-dharwad': typeof ConstructionCompanyDharwadRoute
+  '/construction-company-hubli': typeof ConstructionCompanyHubliRoute
+  '/construction-services-karnataka': typeof ConstructionServicesKarnatakaRoute
+  '/house-construction-dharwad': typeof HouseConstructionDharwadRoute
+  '/house-construction-hubli': typeof HouseConstructionHubliRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/layout-development': typeof ServicesLayoutDevelopmentRoute
   '/services': typeof ServicesIndexRoute
@@ -58,6 +102,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/construction-company-dharwad': typeof ConstructionCompanyDharwadRoute
+  '/construction-company-hubli': typeof ConstructionCompanyHubliRoute
+  '/construction-services-karnataka': typeof ConstructionServicesKarnatakaRoute
+  '/house-construction-dharwad': typeof HouseConstructionDharwadRoute
+  '/house-construction-hubli': typeof HouseConstructionHubliRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
   '/services/layout-development': typeof ServicesLayoutDevelopmentRoute
@@ -67,15 +116,34 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/construction-company-dharwad'
+    | '/construction-company-hubli'
+    | '/construction-services-karnataka'
+    | '/house-construction-dharwad'
+    | '/house-construction-hubli'
     | '/services'
     | '/services/$slug'
     | '/services/layout-development'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/services/$slug' | '/services/layout-development' | '/services'
+  to:
+    | '/'
+    | '/construction-company-dharwad'
+    | '/construction-company-hubli'
+    | '/construction-services-karnataka'
+    | '/house-construction-dharwad'
+    | '/house-construction-hubli'
+    | '/services/$slug'
+    | '/services/layout-development'
+    | '/services'
   id:
     | '__root__'
     | '/'
+    | '/construction-company-dharwad'
+    | '/construction-company-hubli'
+    | '/construction-services-karnataka'
+    | '/house-construction-dharwad'
+    | '/house-construction-hubli'
     | '/services'
     | '/services/$slug'
     | '/services/layout-development'
@@ -84,6 +152,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConstructionCompanyDharwadRoute: typeof ConstructionCompanyDharwadRoute
+  ConstructionCompanyHubliRoute: typeof ConstructionCompanyHubliRoute
+  ConstructionServicesKarnatakaRoute: typeof ConstructionServicesKarnatakaRoute
+  HouseConstructionDharwadRoute: typeof HouseConstructionDharwadRoute
+  HouseConstructionHubliRoute: typeof HouseConstructionHubliRoute
   ServicesRoute: typeof ServicesRouteWithChildren
 }
 
@@ -94,6 +167,41 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/construction-company-dharwad': {
+      id: '/construction-company-dharwad'
+      path: '/construction-company-dharwad'
+      fullPath: '/construction-company-dharwad'
+      preLoaderRoute: typeof ConstructionCompanyDharwadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/construction-company-hubli': {
+      id: '/construction-company-hubli'
+      path: '/construction-company-hubli'
+      fullPath: '/construction-company-hubli'
+      preLoaderRoute: typeof ConstructionCompanyHubliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/construction-services-karnataka': {
+      id: '/construction-services-karnataka'
+      path: '/construction-services-karnataka'
+      fullPath: '/construction-services-karnataka'
+      preLoaderRoute: typeof ConstructionServicesKarnatakaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/house-construction-dharwad': {
+      id: '/house-construction-dharwad'
+      path: '/house-construction-dharwad'
+      fullPath: '/house-construction-dharwad'
+      preLoaderRoute: typeof HouseConstructionDharwadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/house-construction-hubli': {
+      id: '/house-construction-hubli'
+      path: '/house-construction-hubli'
+      fullPath: '/house-construction-hubli'
+      preLoaderRoute: typeof HouseConstructionHubliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -145,6 +253,11 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConstructionCompanyDharwadRoute: ConstructionCompanyDharwadRoute,
+  ConstructionCompanyHubliRoute: ConstructionCompanyHubliRoute,
+  ConstructionServicesKarnatakaRoute: ConstructionServicesKarnatakaRoute,
+  HouseConstructionDharwadRoute: HouseConstructionDharwadRoute,
+  HouseConstructionHubliRoute: HouseConstructionHubliRoute,
   ServicesRoute: ServicesRouteWithChildren,
 }
 export const routeTree = rootRouteImport

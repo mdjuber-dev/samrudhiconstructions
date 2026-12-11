@@ -2,7 +2,12 @@ import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ContactShortcuts, SiteFooter, SiteHeader } from "@/components/samrudhi/site-shell";
-import { COMPANY, SERVICE_CATALOG, type ServiceSlug } from "@/lib/samrudhi-content";
+import {
+  COMPANY,
+  SERVICE_CATALOG,
+  SERVICE_DETAIL_CONTENT,
+  type ServiceSlug,
+} from "@/lib/samrudhi-content";
 import { SERVICE_VISUALS } from "@/lib/construction-visuals";
 
 export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
@@ -10,6 +15,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
   if (!service) return null;
 
   const visual = SERVICE_VISUALS[service.slug];
+  const detail = SERVICE_DETAIL_CONTENT[service.slug];
   const whatsappHref = `${COMPANY.whatsappUrl}?text=${encodeURIComponent(`Hello Samrudhi Constructions, I would like to enquire about ${service.title}.`)}`;
 
   return (
@@ -93,6 +99,67 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
                   Share project details <ArrowRight aria-hidden="true" />
                 </a>
               </Button>
+            </div>
+          </div>
+        </section>
+        <section className="bg-muted py-14 sm:py-20">
+          <div className="site-container grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <p className="section-kicker">Service overview</p>
+              <h2 className="section-heading mt-3">Planning the service around your brief.</h2>
+              {detail.overview.map((paragraph) => (
+                <p
+                  className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+                  key={paragraph}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div>
+              <p className="section-kicker">Customer benefits</p>
+              <h2 className="section-heading mt-3">What to expect from the first conversation.</h2>
+              <ul className="mt-5 grid gap-3">
+                {detail.benefits.map((benefit) => (
+                  <li
+                    className="border-l-2 border-secondary pl-4 text-sm leading-relaxed text-foreground sm:text-base"
+                    key={benefit}
+                  >
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section className="bg-background py-14 sm:py-20">
+          <div className="site-container">
+            <p className="section-kicker">Project process</p>
+            <h2 className="section-heading mt-3">A direct path to the next confirmed step.</h2>
+            <ol className="mt-7 grid gap-4 sm:grid-cols-3">
+              {detail.process.map((step, index) => (
+                <li className="border-t border-border pt-4" key={step}>
+                  <span className="font-display text-2xl font-semibold text-brand-gold">
+                    0{index + 1}
+                  </span>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-base">
+                    {step}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 border-t border-border pt-8">
+              <h2 className="display-font text-3xl font-semibold text-primary">
+                Frequently asked questions
+              </h2>
+              {detail.faqs.map((faq) => (
+                <article className="mt-5 border-b border-border pb-5" key={faq.question}>
+                  <h3 className="text-lg font-semibold text-foreground">{faq.question}</h3>
+                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {faq.answer}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

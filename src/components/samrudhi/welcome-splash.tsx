@@ -117,7 +117,7 @@ export function WelcomeSplash() {
         muted
         playsInline
         poster={RESIDENTIAL_INTERIOR_WALKTHROUGH.poster}
-        preload="metadata"
+        preload="none"
         ref={videoRef}
         src={RESIDENTIAL_INTERIOR_WALKTHROUGH.src}
       />
