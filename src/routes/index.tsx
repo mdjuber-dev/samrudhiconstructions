@@ -1,26 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SamrudhiHomePage } from "@/components/samrudhi/home-page";
+import { pageMetadata } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "SAMRUDHI CONSTRUCTIONS | Building Dreams • Creating Value" },
+    ...pageMetadata({
+      title: "Construction Company in Karnataka | Samrudhi Constructions",
+      description:
+        "Samrudhi Constructions provides residential house construction, commercial construction, turnkey construction, and layout development services across Karnataka.",
+      path: "/",
+    }),
+    scripts: [
       {
-        name: "description",
-        content:
-          "Explore home, commercial, turnkey, and infrastructure construction services across Karnataka with Samrudhi Constructions.",
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://samrudhiconstructions.in/",
+            },
+          ],
+        }),
       },
-      {
-        property: "og:title",
-        content: "SAMRUDHI CONSTRUCTIONS | Building Dreams • Creating Value",
-      },
-      {
-        property: "og:description",
-        content:
-          "Construction services across Karnataka. Contact Samrudhi Constructions by WhatsApp for project enquiries.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SamrudhiHomePage,

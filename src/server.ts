@@ -50,8 +50,42 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const requestUrl = new URL(request.url);
+      const isAssetRequest =
+        requestUrl.pathname.startsWith("/assets/") ||
+        requestUrl.pathname === "/favicon.ico" ||
+        requestUrl.pathname === "/robots.txt" ||
+        requestUrl.pathname === "/sitemap.xml";
+
+      if (!isAssetRequest) {
+        const host = requestUrl.hostname.toLowerCase();
+        const isLocalHost =
+          host === "localhost" || host === "127.0.0.1" || host.endsWith(".localhost");
+        const needsHttps = requestUrl.protocol !== "https:" && !isLocalHost;
+        const needsNonWww = host === "www.samrudhiconstructions.in";
+        if (needsHttps || needsNonWww) {
+          requestUrl.protocol = "https:";
+          requestUrl.hostname = "samrudhiconstructions.in";
+          return Response.redirect(requestUrl.toString(), 301);
+        }
+
+        if (requestUrl.pathname !== "/" && requestUrl.pathname.endsWith("/")) {
+          requestUrl.pathname = requestUrl.pathname.replace(/\/+$/, "");
+          return Response.redirect(requestUrl.toString(), 308);
+        }
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
+      if (response.status === 404) {
+        const headers = new Headers(response.headers);
+        headers.set("X-Robots-Tag", "noindex, follow");
+        return new Response(response.body, {
+          status: 404,
+          statusText: "Not Found",
+          headers,
+        });
+      }
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);

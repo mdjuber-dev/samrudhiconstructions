@@ -173,7 +173,7 @@ export function SiteFooter() {
                   href={
                     service.slug === "layout-development"
                       ? "/services/layout-development"
-                      : "/#quote"
+                      : `/services/${service.slug}`
                   }
                 >
                   {service.title}

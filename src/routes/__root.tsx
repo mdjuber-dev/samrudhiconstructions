@@ -4,17 +4,31 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import samrudhiLogo from "../assets/samrudhi-logo.webp";
 import { WelcomeSplash } from "../components/samrudhi/welcome-splash";
+import { getGaMeasurementId, trackEvent, trackPageView } from "../lib/analytics";
+import { organizationJsonLd } from "../lib/seo";
 
 function NotFoundComponent() {
+  useEffect(() => {
+    document.title = "Page Not Found | Samrudhi Constructions";
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute("content", "noindex, follow");
+  }, []);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -72,59 +86,71 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SAMRUDHI CONSTRUCTIONS | Building Dreams • Creating Value" },
-      {
-        name: "description",
-        content: "Construction, turnkey builds, and infrastructure services across Karnataka.",
-      },
-      { name: "author", content: "SAMRUDHI CONSTRUCTIONS" },
-      { name: "theme-color", content: "#12263f" },
-      { property: "og:site_name", content: "SAMRUDHI CONSTRUCTIONS" },
-      { property: "og:title", content: "SAMRUDHI CONSTRUCTIONS" },
-      {
-        property: "og:description",
-        content: "Building Dreams • Creating Value. Construction services across Karnataka.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
-      },
-      { rel: "preload", as: "image", href: samrudhiLogo },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      {
-        rel: "icon",
-        href: "/assets/samrudhi/logo/favicon-16x16.png",
-        type: "image/png",
-        sizes: "16x16",
-      },
-      {
-        rel: "icon",
-        href: "/assets/samrudhi/logo/favicon-32x32.png",
-        type: "image/png",
-        sizes: "32x32",
-      },
-      {
-        rel: "apple-touch-icon",
-        href: "/assets/samrudhi/logo/apple-touch-icon.png",
-        sizes: "180x180",
-      },
-      { rel: "manifest", href: "/site.webmanifest" },
-    ],
-  }),
+  head: () => {
+    const measurementId = getGaMeasurementId();
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: "SAMRUDHI CONSTRUCTIONS | Building Dreams • Creating Value" },
+        {
+          name: "description",
+          content: "Construction, turnkey builds, and infrastructure services across Karnataka.",
+        },
+        { name: "author", content: "SAMRUDHI CONSTRUCTIONS" },
+        { name: "theme-color", content: "#12263f" },
+      ],
+      links: [
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
+        },
+        { rel: "preload", as: "image", href: samrudhiLogo },
+        { rel: "icon", href: "/favicon.ico", sizes: "any" },
+        {
+          rel: "icon",
+          href: "/assets/samrudhi/logo/favicon-16x16.png",
+          type: "image/png",
+          sizes: "16x16",
+        },
+        {
+          rel: "icon",
+          href: "/assets/samrudhi/logo/favicon-32x32.png",
+          type: "image/png",
+          sizes: "32x32",
+        },
+        {
+          rel: "apple-touch-icon",
+          href: "/assets/samrudhi/logo/apple-touch-icon.png",
+          sizes: "180x180",
+        },
+        { rel: "manifest", href: "/site.webmanifest" },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(organizationJsonLd()),
+        },
+        ...(measurementId
+          ? [
+              {
+                async: true,
+                src: `https://www.googletagmanager.com/gtag/js?id=${measurementId}`,
+              },
+              {
+                children: `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${measurementId}',{send_page_view:false,anonymize_ip:true});`,
+              },
+            ]
+          : []),
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -147,6 +173,28 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handleAnalyticsClick(event: MouseEvent) {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a");
+      if (!link) return;
+      const href = link.href;
+      if (href.startsWith("tel:")) {
+        trackEvent("phone_click", { link_url: "tel" });
+      } else if (href.includes("wa.me/")) {
+        trackEvent("whatsapp_click", { link_url: "whatsapp" });
+      }
+    }
+
+    document.addEventListener("click", handleAnalyticsClick);
+    return () => document.removeEventListener("click", handleAnalyticsClick);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

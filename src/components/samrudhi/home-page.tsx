@@ -48,6 +48,7 @@ import {
 import { CONSTRUCTION_PHOTOS } from "@/lib/construction-media";
 import { HERO_SLIDES } from "@/lib/hero-slides";
 import { WELCOME_INTRO_DISMISSED_EVENT } from "@/lib/welcome-intro";
+import { trackEvent } from "@/lib/analytics";
 
 function QuoteField({
   children,
@@ -113,6 +114,10 @@ function QuoteForm({ id = "quote", mobile = false }: { id?: string; mobile?: boo
     setFeedback({
       kind: "ready",
       message: "WhatsApp will open. Please press Send to submit your enquiry.",
+    });
+    trackEvent("generate_lead", {
+      form_type: "quotation",
+      method: "whatsapp",
     });
     window.open(href, "_blank", "noopener,noreferrer");
   }

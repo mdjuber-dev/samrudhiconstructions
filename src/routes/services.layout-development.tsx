@@ -1,31 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LayoutDevelopmentPage } from "@/components/samrudhi/layout-development-page";
+import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/layout-development")({
   head: () => ({
-    meta: [
-      { title: "Layout Development Across Karnataka | Samrudhi Constructions" },
+    ...pageMetadata({
+      title: "Layout Development Services in Karnataka | Samrudhi Constructions",
+      description:
+        "Discuss residential layout development, land planning, plot planning, site development, drainage, and utility planning with Samrudhi Constructions across Karnataka.",
+      path: "/services/layout-development",
+    }),
+    scripts: [
       {
-        name: "description",
-        content:
-          "Professional land planning and residential layout development services from Samrudhi Constructions, including plot planning, site development, land levelling, drainage, and utility planning.",
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: "Layout Development", path: "/services/layout-development" },
+          ]),
+        ),
       },
       {
-        name: "keywords",
-        content:
-          "layout development Karnataka, residential plotted layout, land planning, plot planning and demarcation, land levelling, drainage and utility planning, Samrudhi Constructions",
+        type: "application/ld+json",
+        children: JSON.stringify(
+          serviceJsonLd({
+            name: "Layout Development Services",
+            description:
+              "Residential layout development, land planning, plot planning, site development, drainage, and utility planning across Karnataka.",
+            path: "/services/layout-development",
+          }),
+        ),
       },
-      {
-        property: "og:title",
-        content: "Layout Development Across Karnataka | Samrudhi Constructions",
-      },
-      {
-        property: "og:description",
-        content:
-          "Discuss residential layout development, land planning, plot planning, excavation, drainage, utilities, and internal infrastructure with Samrudhi Constructions.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: LayoutDevelopmentPage,

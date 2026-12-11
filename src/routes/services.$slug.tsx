@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { ServiceDetailPage } from "@/components/samrudhi/service-detail-page";
 import { SERVICE_CATALOG } from "@/lib/samrudhi-content";
+import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -14,14 +15,30 @@ export const Route = createFileRoute("/services/$slug")({
     const description =
       loaderData?.description ?? "Explore Samrudhi Constructions services across Karnataka.";
 
+    const path = `/services/${loaderData?.slug ?? ""}`;
     return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
+      ...pageMetadata({ title, description, path }),
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+              { name: loaderData?.title ?? "Construction Service", path },
+            ]),
+          ),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            serviceJsonLd({
+              name: loaderData?.title ?? "Construction Service",
+              description,
+              path,
+            }),
+          ),
+        },
       ],
     };
   },
