@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SamrudhiHomePage } from "@/components/samrudhi/home-page";
@@ -6,7 +6,6 @@ import {
   CONSTRUCTION_MEDIA_CATEGORIES,
   CONSTRUCTION_PHOTOS,
   CONSTRUCTION_VIDEOS,
-  RESIDENTIAL_INTERIOR_WALKTHROUGH,
 } from "@/lib/construction-media";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -15,12 +14,18 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 describe("WhatsApp quotation flow", () => {
-  it("opens a prefilled WhatsApp request and keeps turnkey construction as a service", () => {
+  it("opens a prefilled WhatsApp request and keeps turnkey construction as a service", async () => {
     render(<SamrudhiHomePage />);
     const form = document.getElementById("quote") as HTMLFormElement;
     const hero = screen.getByRole("region", { name: "Samrudhi Constructions hero slideshow" });
-    const projects = document.getElementById("projects");
-    const videoGallery = document.getElementById("video-showcase");
+    let projects: HTMLElement | null = null;
+    let videoGallery: HTMLElement | null = null;
+    await waitFor(() => {
+      projects = document.getElementById("projects");
+      videoGallery = document.getElementById("video-showcase");
+      if (!projects || !videoGallery) throw new Error("The project galleries were not rendered.");
+    });
+    if (!projects || !videoGallery) throw new Error("The project galleries were not rendered.");
     if (!projects || !videoGallery) throw new Error("The project galleries were not rendered.");
 
     const allWorkButton = Array.from(projects.querySelectorAll("button")).find(
@@ -41,9 +46,9 @@ describe("WhatsApp quotation flow", () => {
       CONSTRUCTION_VIDEOS.length,
     );
 
-    expect(hero.querySelector("video.hero-slide-video")).toHaveAttribute(
+    expect(hero.querySelector("img.hero-slide-image")).toHaveAttribute(
       "src",
-      RESIDENTIAL_INTERIOR_WALKTHROUGH.src,
+      "/assets/samrudhi/hero/residential-house-exterior.jpeg",
     );
     expect(within(hero).getByRole("group", { name: "Slideshow controls" })).toBeInTheDocument();
     expect(screen.queryByText("Compare the scope. Confirm every detail.")).not.toBeInTheDocument();

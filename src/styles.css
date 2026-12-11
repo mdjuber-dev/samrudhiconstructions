@@ -191,11 +191,24 @@
 }
 
 .section-kicker {
-  color: var(--brand-gold);
+  color: #6b541b;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+.section-kicker.text-secondary {
+  color: var(--secondary);
+}
+
+.text-brand-gold {
+  color: #6b541b;
+}
+
+.bg-primary .text-brand-gold,
+.bg-primary-foreground .text-brand-gold {
+  color: var(--secondary);
 }
 
 .section-heading {
@@ -208,7 +221,7 @@
 }
 
 .showcase-video-heading {
-  color: #FFFFFF !important;
+  color: #ffffff !important;
 }
 
 .hero-section {

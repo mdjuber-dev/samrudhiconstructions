@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   Check,
@@ -24,12 +24,6 @@ import { Input } from "@/components/ui/input";
 import { ContactShortcuts, SiteFooter, SiteHeader } from "@/components/samrudhi/site-shell";
 import { MobileQuotationPopup } from "@/components/samrudhi/mobile-quotation-popup";
 import { ServiceCardGrid } from "@/components/samrudhi/service-cards";
-import {
-  ProjectPhotoGallery,
-  ProjectCategoryGalleries,
-  VideoShowcaseSection,
-  WorkInMotionSection,
-} from "@/components/samrudhi/work-showcase";
 import { formatWhatsAppQuotationMessage, whatsappQuotationSchema } from "@/lib/whatsapp-quotation";
 import {
   Select,
@@ -49,6 +43,27 @@ import { CONSTRUCTION_PHOTOS } from "@/lib/construction-media";
 import { HERO_SLIDES } from "@/lib/hero-slides";
 import { WELCOME_INTRO_DISMISSED_EVENT } from "@/lib/welcome-intro";
 import { trackEvent } from "@/lib/analytics";
+
+const ProjectPhotoGallery = lazy(() =>
+  import("@/components/samrudhi/work-showcase").then((module) => ({
+    default: module.ProjectPhotoGallery,
+  })),
+);
+const ProjectCategoryGalleries = lazy(() =>
+  import("@/components/samrudhi/work-showcase").then((module) => ({
+    default: module.ProjectCategoryGalleries,
+  })),
+);
+const VideoShowcaseSection = lazy(() =>
+  import("@/components/samrudhi/work-showcase").then((module) => ({
+    default: module.VideoShowcaseSection,
+  })),
+);
+const WorkInMotionSection = lazy(() =>
+  import("@/components/samrudhi/work-showcase").then((module) => ({
+    default: module.WorkInMotionSection,
+  })),
+);
 
 function QuoteField({
   children,
@@ -305,6 +320,7 @@ function HeroSlideMedia({
       <video
         autoPlay={isActive && shouldPlayVideo}
         className={`${mediaClassName} hero-slide-video`}
+        fetchPriority={isActive ? "high" : "auto"}
         loop
         muted
         onError={onError}
@@ -627,7 +643,9 @@ function ProjectsSection() {
             ALL WORK
           </Button>
         </div>
-        <ProjectPhotoGallery photos={CONSTRUCTION_PHOTOS} />
+        <Suspense fallback={null}>
+          <ProjectPhotoGallery photos={CONSTRUCTION_PHOTOS} />
+        </Suspense>
       </div>
     </section>
   );
@@ -827,9 +845,15 @@ export function SamrudhiHomePage() {
         <ServicesSection />
         <ProjectsSection />
         <ProcessSection />
-        <WorkInMotionSection />
-        <VideoShowcaseSection />
-        <ProjectCategoryGalleries />
+        <Suspense fallback={null}>
+          <WorkInMotionSection />
+        </Suspense>
+        <Suspense fallback={null}>
+          <VideoShowcaseSection />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ProjectCategoryGalleries />
+        </Suspense>
         <InstagramFollowSection />
         <WhyChooseSection />
         <ConsultationSection />

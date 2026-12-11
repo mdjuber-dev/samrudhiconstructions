@@ -18,17 +18,17 @@ export type HeroSlide =
 
 export const HERO_SLIDES: readonly HeroSlide[] = [
   {
+    src: "/assets/samrudhi/hero/residential-house-exterior.jpeg",
+    alt: "Client-provided photograph of a multi-storey house exterior",
+    objectPosition: "center 42%",
+  },
+  {
     kind: "video",
     src: RESIDENTIAL_INTERIOR_WALKTHROUGH.src,
     poster: RESIDENTIAL_INTERIOR_WALKTHROUGH.poster,
     alt: "Client-provided Residential Interior Walkthrough video; project location and completion status are unconfirmed.",
     caption: "Residential Interior Walkthrough",
     objectPosition: "center center",
-  },
-  {
-    src: "/assets/samrudhi/hero/residential-house-exterior.jpeg",
-    alt: "Client-provided photograph of a multi-storey house exterior",
-    objectPosition: "center 42%",
   },
   {
     src: "/assets/samrudhi/buildings/building-facade-construction.jpeg",

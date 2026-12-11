@@ -108,10 +108,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {
+          rel: "preload",
+          as: "style",
+          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
+        },
+        {
           rel: "stylesheet",
+          media: "print",
+          onLoad: "this.media='all'",
           href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
         },
         { rel: "preload", as: "image", href: samrudhiLogo },
+        {
+          rel: "preload",
+          as: "image",
+          href: "/assets/samrudhi/hero/residential-house-exterior.jpeg",
+          fetchPriority: "high",
+        },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         {
           rel: "icon",
